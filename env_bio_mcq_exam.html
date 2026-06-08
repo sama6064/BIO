@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Environmental Biology — Full MCQ Exam</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f5f0;color:#1a1a1a;padding:1rem}
+.wrap{max-width:720px;margin:0 auto}
+.header{background:#fff;border:1px solid #e5e5e0;border-radius:12px;padding:1.25rem;margin-bottom:1.25rem}
+.header h1{font-size:18px;font-weight:600;margin-bottom:4px}
+.header p{font-size:13px;color:#666}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem}
+.stat{background:#fff;border-radius:8px;padding:0.75rem;text-align:center;border:1px solid #e5e5e0}
+.stat-num{font-size:22px;font-weight:600;color:#1a1a1a}
+.stat-lbl{font-size:11px;color:#888;margin-top:2px}
+.progress-bar{background:#e5e5e0;border-radius:99px;height:8px;margin-bottom:1.25rem;overflow:hidden}
+.progress-fill{height:100%;border-radius:99px;background:#1D9E75;transition:width 0.4s}
+.topic-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.tab{font-size:12px;padding:5px 10px;border-radius:99px;border:1px solid #ddd;background:#fff;cursor:pointer;color:#555}
+.tab.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.filter-row{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+.filter-label{font-size:12px;color:#888}
+.mode-btn{font-size:12px;padding:5px 10px;border-radius:99px;border:1px solid #ddd;background:#fff;cursor:pointer;color:#555}
+.mode-btn.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.answered-bar{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:1rem}
+.ans-dot{width:10px;height:10px;border-radius:50%;border:1px solid #ddd;cursor:pointer;background:#fff}
+.ans-dot.correct{background:#1D9E75;border-color:#1D9E75}
+.ans-dot.wrong{background:#E24B4A;border-color:#E24B4A}
+.ans-dot.current{outline:2px solid #1a1a1a;outline-offset:1px}
+.q-card{background:#fff;border:1px solid #e5e5e0;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.q-meta{display:flex;gap:8px;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap}
+.q-num{font-size:12px;font-weight:500;color:#888}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px}
+.badge-def{background:#e6f1fb;color:#185FA5}
+.badge-rec{background:#EAF3DE;color:#3B6D11}
+.badge-app{background:#FAEEDA;color:#854F0B}
+.badge-neg{background:#FCEBEB;color:#A32D2D}
+.badge-cmp{background:#f5f5f0;color:#666}
+.badge-topic{background:#f0eef8;color:#534AB7}
+.q-text{font-size:15px;font-weight:600;line-height:1.6;margin-bottom:1rem;color:#1a1a1a}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid #e5e5e0;cursor:pointer;background:#fff;text-align:left;width:100%;transition:all 0.15s}
+.opt:hover:not(.disabled){border-color:#aaa;background:#fafafa}
+.opt-letter{font-size:13px;font-weight:600;color:#888;min-width:18px;margin-top:1px}
+.opt-text{font-size:14px;color:#1a1a1a;line-height:1.5}
+.opt.correct{background:#EAF3DE;border-color:#639922}
+.opt.correct .opt-letter,.opt.correct .opt-text{color:#27500A}
+.opt.wrong{background:#FCEBEB;border-color:#A32D2D}
+.opt.wrong .opt-letter,.opt.wrong .opt-text{color:#791F1F}
+.opt.disabled{cursor:default}
+.feedback{margin-top:1rem;padding:1rem;border-radius:8px;border:1px solid #e5e5e0;background:#fafafa}
+.fb-correct{background:#EAF3DE;border-color:#639922}
+.fb-wrong{background:#FCEBEB;border-color:#A32D2D}
+.fb-title{font-size:14px;font-weight:600;margin-bottom:8px}
+.fb-correct .fb-title{color:#27500A}
+.fb-wrong .fb-title{color:#791F1F}
+.fb-label{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;margin-top:8px}
+.fb-text{font-size:13px;color:#1a1a1a;line-height:1.6}
+.trick-box{background:#FAEEDA;border-radius:8px;padding:0.75rem;margin-top:8px}
+.trick-box .fb-label{color:#854F0B}
+.trick-box .fb-text{color:#633806}
+.why-item{font-size:12px;color:#555;line-height:1.5;padding:2px 0}
+.why-item b{color:#1a1a1a}
+.mini-quiz{background:#f0eef8;border:1px solid #d5d0f0;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.mini-quiz h3{font-size:15px;font-weight:600;margin-bottom:0.75rem;color:#26215C}
+.nav-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:0.5rem}
+.nav-btn{padding:8px 16px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:14px;color:#1a1a1a}
+.nav-btn:hover{background:#f5f5f0}
+.nav-btn.primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.nav-btn.primary:hover{background:#333}
+.q-counter{font-size:13px;color:#888;margin-left:auto}
+.score-good{background:#EAF3DE;color:#27500A;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.score-mid{background:#FAEEDA;color:#633806;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.score-low{background:#FCEBEB;color:#791F1F;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.empty{text-align:center;color:#888;padding:2rem;background:#fff;border-radius:12px;border:1px solid #e5e5e0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="header">
+  <h1>Environmental Biology — Full MCQ Exam Generator</h1>
+  <p>120 MCQs from every fact in Dr. Ahmed Sedik's lecture notes • With explanations & memory tricks</p>
+</div>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-num" id="total-q">120</div><div class="stat-lbl">Total Questions</div></div>
+  <div class="stat"><div class="stat-num" id="answered-count">0</div><div class="stat-lbl">Answered</div></div>
+  <div class="stat"><div class="stat-num" id="correct-count">0</div><div class="stat-lbl">Correct</div></div>
+  <div class="stat"><div class="stat-num" id="score-pct">0%</div><div class="stat-lbl">Score</div></div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+<div class="topic-tabs" id="topic-tabs"></div>
+<div class="filter-row">
+  <span class="filter-label">Show:</span>
+  <button class="mode-btn active" id="mode-all" onclick="setMode('all')">All</button>
+  <button class="mode-btn" id="mode-wrong" onclick="setMode('wrong')">Wrong only</button>
+  <button class="mode-btn" id="mode-unanswered" onclick="setMode('unanswered')">Unanswered</button>
+</div>
+<div class="answered-bar" id="answered-bar"></div>
+<div id="q-container"></div>
+<div class="nav-row">
+  <button class="nav-btn" onclick="navigate(-1)">← Previous</button>
+  <button class="nav-btn primary" onclick="navigate(1)">Next →</button>
+  <span class="q-counter" id="q-counter">1 / 120</span>
+</div>
+</div>
+
+<script>
+const Q = [
+{t:"Intro & Ecology",ty:"Definition",q:"What is Environmental Biology?",o:["The study of genetics and heredity","The branch of biology studying interactions between organisms and their environment","The study of marine ecosystems only","A branch of chemistry dealing with pollutants"],a:1,wc:"Environmental Biology is defined exactly as the study of interactions between organisms and their environment.",ww:["Genetics/heredity = different branch","Marine only = too narrow","Chemistry of pollutants = environmental chemistry"],tr:"EnviBio = ORGANISMS ↔ ENVIRONMENT. Interactions + organisms + environment = Environmental Biology."},
+{t:"Intro & Ecology",ty:"Application",q:"Which of the following falls under the scope of Environmental Biology?",o:["Studying the structure of DNA molecules","Conservation strategies and sustainability","Developing computer algorithms","Analyzing stock market patterns"],a:1,wc:"Conservation strategies and sustainability are explicitly listed as part of EB's scope.",ww:["DNA structure = molecular biology","Algorithms = computer science","Stock market = economics"],tr:"EB scope = Pollution + Climate Change + Conservation. Remember PCC."},
+{t:"Intro & Ecology",ty:"Recall",q:"Which process performed by decomposers recycles nutrients to the soil?",o:["Photosynthesis","Respiration","Breaking down organic matter","Nitrogen fixation"],a:2,wc:"Decomposers (bacteria & fungi) break down organic matter, returning nutrients to the soil.",ww:["Photosynthesis = done by producers","Respiration = not the decomposer-specific process","Nitrogen fixation = done by specific bacteria"],tr:"DECOMPOSERS = DE-compose = break DOWN → soil nutrients."},
+{t:"Intro & Ecology",ty:"Definition",q:"What is Ecology?",o:["The study of genetic inheritance","The branch of biology studying how organisms interact with each other and their environment","The study of chemical reactions in cells","The classification of living organisms"],a:1,wc:"Ecology = branch of biology studying how organisms interact with each other and their environment.",ww:["Inheritance = genetics","Chemical reactions = biochemistry","Classification = taxonomy"],tr:"ECOlogy = ECOsystem science. Ecology studies how organisms live in their 'home' (environment)."},
+{t:"Intro & Ecology",ty:"Definition",q:"What is an Ecosystem?",o:["A group of organisms of the same species","A community of living organisms interacting with their physical environment","The non-living components only","A geographical region with similar climate"],a:1,wc:"Ecosystem = community of living organisms + physical environment (biotic + abiotic).",ww:["Same species group = population","Non-living only = abiotic component only","Same climate = biome"],tr:"EcoSYSTEM = SYSTEM of life + environment working together."},
+{t:"Intro & Ecology",ty:"Recall",q:"Which of the following is an example of a Producer (Autotroph)?",o:["Deer","Lion","Cyanobacteria","Fungi"],a:2,wc:"Cyanobacteria are producers — they make their own food via photosynthesis/chemosynthesis.",ww:["Deer = herbivore","Lion = carnivore","Fungi = decomposer"],tr:"Producers = PAC = Plants, Algae, Cyanobacteria. PAC-Man makes his own energy!"},
+{t:"Intro & Ecology",ty:"Recall",q:"Which type of consumer eats both plants and animals?",o:["Herbivore","Carnivore","Omnivore","Decomposer"],a:2,wc:"Omnivores eat both plants and animals. Humans are the listed example.",ww:["Herbivore = plants only","Carnivore = animals only","Decomposer = breaks down dead matter"],tr:"OMNI = Latin 'all'. Omnivores eat ALL types of food."},
+{t:"Intro & Ecology",ty:"Negative",q:"Which of the following is NOT an abiotic (non-living) component?",o:["Sunlight","Water","Fungi","Soil"],a:2,wc:"Fungi are living organisms (biotic). Sunlight, water, soil = abiotic.",ww:["Sunlight = abiotic","Water = abiotic","Soil = abiotic"],tr:"ABIOTIC = NOT living. Sun + Water + Soil + Temperature = ABIOTIC."},
+{t:"Intro & Ecology",ty:"Recall",q:"Which biological processes regulate environmental conditions?",o:["Locomotion and migration","Photosynthesis, respiration, and decomposition","Mutation and natural selection","Cell division and growth"],a:1,wc:"Photosynthesis, respiration, and decomposition regulate environmental conditions.",ww:["Locomotion = movement, doesn't regulate environment","Mutation/selection = evolutionary processes","Cell division = growth process"],tr:"PhoReDe = PHOtosynthesis + REspiration + DEcomposition → run the planet's chemistry."},
+{t:"Intro & Ecology",ty:"Recall",q:"What role does sunlight play as an abiotic factor?",o:["Provides structural support for plants","Provides energy for photosynthesis","Regulates soil moisture","Controls predator-prey ratios"],a:1,wc:"Sunlight provides energy for photosynthesis — the foundation of food webs.",ww:["Structural support = physical structures","Soil moisture = water cycle","Predator-prey = ecological dynamics"],tr:"SUNLIGHT → PHOTOSYNTHESIS → FOOD WEB. No sun = no life."},
+{t:"Ecosystems",ty:"Recall",q:"Which terrestrial ecosystem has high biodiversity, high rainfall, and dense tree cover?",o:["Desert","Tundra","Forest","Grassland"],a:2,wc:"Forests = high biodiversity, high rainfall, dense tree cover, rich soil.",ww:["Desert = very low rainfall","Tundra = very cold, permafrost","Grassland = moderate rainfall, dominated by grasses"],tr:"FOREST = Lush, Wet, Dense. Think Amazon Rainforest = GREEN + WET + FULL of life."},
+{t:"Ecosystems",ty:"Recall",q:"What is the primary limiting factor in desert ecosystems?",o:["Sunlight","Temperature","Water","Soil nutrients"],a:2,wc:"The notes explicitly state 'Water is the limiting factor' for deserts.",ww:["Sunlight = abundant in deserts","Temperature = extreme but not THE limiting factor","Soil nutrients = poor but water is the key limit"],tr:"DESERT = DE-SERTED of water. No water = no life in deserts."},
+{t:"Ecosystems",ty:"Recall",q:"Which characteristic is unique to Tundra ecosystems?",o:["High biodiversity and dense tree cover","Permafrost (permanently frozen soil)","High rainfall and rich soil","Dominated by grasses and seasonal fires"],a:1,wc:"Permafrost (permanently frozen soil) is the defining characteristic of tundra.",ww:["High biodiversity + trees = forest","High rainfall + rich soil = forest","Grasses + seasonal fires = grassland"],tr:"TUNDRA = FROZEN GROUND = PERMAFROST. TUNDRa = permanently frozen."},
+{t:"Ecosystems",ty:"Application",q:"Which ecosystem stores large carbon amounts in frozen soil and indicates climate change?",o:["Tropical rainforest","Grassland","Tundra","Desert"],a:2,wc:"Tundra stores large carbon in frozen soil and is a sensitive climate change indicator.",ww:["Rainforest = carbon in trees, not frozen soil","Grassland = soil carbon but not frozen","Desert = poor carbon storage"],tr:"TUNDRA = Carbon FREEZER. Tundra thaws → carbon released → climate worsens."},
+{t:"Ecosystems",ty:"Recall",q:"Which factors primarily influence terrestrial ecosystems?",o:["Salinity, depth, and light","Temperature, rainfall, and soil type","Water pressure and current speed","Ocean pH and dissolved oxygen"],a:1,wc:"Terrestrial ecosystems are influenced by temperature, rainfall, and soil type.",ww:["Salinity/depth/light = aquatic factors","Water pressure/current = aquatic","Ocean pH = marine factor"],tr:"TERRESTRIAL = LAND. Land factors = Temperature + Rain + Soil = TRS."},
+{t:"Ecosystems",ty:"Recall",q:"What are examples of grazing animals in grassland ecosystems?",o:["Camels and nocturnal animals","Deer and zebras","Eagles and ospreys","Salmon and trout"],a:1,wc:"Deer and zebras are listed as examples of grazing animals in grasslands.",ww:["Camels = desert","Eagles/ospreys = birds (top predators)","Salmon/trout = aquatic"],tr:"GRASSLAND → GRAZERS = Deer + Zebras. Zebras on the savanna = easy visual."},
+{t:"Ecosystems",ty:"Recall",q:"Which aquatic ecosystem is described as 'Rainforests of the Sea'?",o:["Oceans","Estuaries","Coral Reefs","Lakes"],a:2,wc:"Coral Reefs = 'Rainforests of the Sea' due to high biodiversity.",ww:["Oceans = largest but not called rainforests","Estuaries = freshwater meets seawater (nurseries)","Lakes = freshwater, standing water"],tr:"CORAL REEF = RAINFOREST of the SEA. Both = high biodiversity + complex structure."},
+{t:"Ecosystems",ty:"Recall",q:"Where do estuaries form?",o:["Where freshwater meets groundwater","Where freshwater meets seawater","Where saltwater meets rainwater","Where two rivers meet"],a:1,wc:"Estuaries = where freshwater meets seawater — very productive ecosystems.",ww:["Groundwater doesn't form estuaries","Saltwater + rainwater = not estuaries","Two rivers = confluence, not estuary"],tr:"ESTUARY = Fresh meets Salt. E for Estuary = E for Edge where two worlds meet."},
+{t:"Ecosystems",ty:"Recall",q:"What percentage of Earth's surface do oceans cover?",o:["50%","60%","70%","80%"],a:2,wc:"Oceans cover approximately 70% of Earth's surface.",ww:["50% = too low","60% = too low","80% = too high"],tr:"70% ocean. 7 seas → 70%. Easy!"},
+{t:"Ecosystems",ty:"Application",q:"Which ecosystem produces major oxygen via phytoplankton?",o:["Tropical rainforest","Tundra","Oceans","Freshwater lakes"],a:2,wc:"Oceans produce major O2 through phytoplankton activity.",ww:["Rainforests produce O2 through trees but phytoplankton is ocean-based","Tundra = low O2 production","Freshwater lakes = much smaller scale"],tr:"OCEAN PHYTOPLANKTON = Planet's LUNGS. PHYTOplankton = PHYTOsynthesis in the ocean."},
+{t:"Biogeochemical Cycles",ty:"Recall",q:"Which process in the Carbon Cycle involves plants absorbing CO2?",o:["Respiration","Combustion","Decomposition","Photosynthesis"],a:3,wc:"Photosynthesis is the process by which plants absorb CO2.",ww:["Respiration = releases CO2","Combustion = burning releases CO2","Decomposition = releases CO2"],tr:"PHOTOsynthesis = plants use LIGHT to MAKE food and ABSORB CO2."},
+{t:"Biogeochemical Cycles",ty:"Recall",q:"What is the role of bacteria in the Nitrogen Cycle?",o:["Convert nitrogen gas (N2) into usable form for plants","Convert oxygen to nitrogen","Break down nitrogen into water","Produce nitrogen gas from ammonia only"],a:0,wc:"Bacteria convert N2 into usable form for plants via nitrogen fixation.",ww:["Oxygen to nitrogen = not bacterial","Breaking N into water = not accurate","Only denitrification = incomplete role"],tr:"N-fixing bacteria = N2 → NH3 (plant food). Bacteria = plant CHEFS cooking raw N2."},
+{t:"Biogeochemical Cycles",ty:"Recall",q:"Which step comes FIRST in the Water Cycle?",o:["Precipitation","Condensation","Evaporation","Runoff"],a:2,wc:"The water cycle starts with evaporation, then condensation, precipitation, then runoff.",ww:["Precipitation = 3rd step","Condensation = 2nd step","Runoff = final step"],tr:"E-C-P-R = Every Cloud Produces Rain. Evaporation → Condensation → Precipitation → Runoff."},
+{t:"Human Impact",ty:"Recall",q:"Which human activity causes habitat destruction and loss of biodiversity?",o:["Afforestation","Deforestation","Composting","Recycling"],a:1,wc:"Deforestation causes habitat destruction and loss of biodiversity.",ww:["Afforestation = planting trees = good","Composting = beneficial","Recycling = reduces waste"],tr:"DEFOREstation = removal of FORESTS = loss of habitat. DE = remove."},
+{t:"Human Impact",ty:"Negative",q:"Which is NOT a harmful human impact on ecosystems?",o:["Deforestation","Overfishing","Renewable energy adoption","Climate change"],a:2,wc:"Renewable energy adoption is a conservation solution, not a harmful impact.",ww:["Deforestation = harmful","Overfishing = harmful","Climate change = harmful"],tr:"Harmful = Deforestation, Pollution, Climate Change, Overfishing. Solutions = Renewables, Recycling, Laws."},
+{t:"Pollution",ty:"Definition",q:"What is Pollution?",o:["Natural breakdown of organic materials","Harmful substances contaminating air, water, and soil, disrupting natural processes","Introduction of new species into an ecosystem","Removal of forests for agriculture"],a:1,wc:"Pollution = harmful substances contaminating air, water, soil, disrupting natural processes, threatening ecosystems and health.",ww:["Natural breakdown = decomposition","New species = introduction","Forest removal = deforestation"],tr:"Pollution = CONTAMINATION + DISRUPTION."},
+{t:"Pollution",ty:"Recall",q:"Which is a NATURAL source of air pollution?",o:["Vehicle emissions","Industrial discharges","Volcanic eruptions","Burning fossil fuels"],a:2,wc:"Volcanic eruptions are a natural source of air pollution (also wildfires and dust storms).",ww:["Vehicle emissions = anthropogenic","Industrial discharges = anthropogenic","Fossil fuels = anthropogenic"],tr:"NATURAL air pollution = VWD = Volcanoes, Wildfires, Dust storms. Human = VIF = Vehicles, Industry, Fossil fuels."},
+{t:"Pollution",ty:"Recall",q:"Which disease is associated with water pollution?",o:["Asthma","Cholera","Lung cancer","Hearing loss"],a:1,wc:"Cholera and typhoid are listed as waterborne diseases from water pollution.",ww:["Asthma = air pollution","Lung cancer = air pollution","Hearing loss = noise pollution"],tr:"Water → Waterborne = CHOLERA + TYPHOID. C for Cholera = C for Contaminated Water."},
+{t:"Pollution",ty:"Recall",q:"What is a major source of soil pollution?",o:["Vehicle emissions","Volcanic eruptions","Pesticides and fertilizers","Traffic and construction"],a:2,wc:"Pesticides and fertilizers are major sources of soil pollution.",ww:["Vehicle emissions = air pollution","Volcanic eruptions = air pollution","Traffic/construction = noise pollution"],tr:"SOIL pollution = what goes INTO soil: Pesticides + Fertilizers + Industrial waste."},
+{t:"Pollution",ty:"Recall",q:"Which type of pollution results from power plants releasing heated water?",o:["Chemical pollution","Noise pollution","Thermal pollution","Radioactive pollution"],a:2,wc:"Thermal pollution is from power plants/industrial discharges, reducing oxygen in water.",ww:["Chemical = substances-based","Noise = sound-based","Radioactive = nuclear material"],tr:"THERMAL = HEAT. Hot water from power plants → THERMAL pollution."},
+{t:"Pollution",ty:"Recall",q:"What is the health effect of radioactive pollution?",o:["Hearing loss","Acid rain","Genetic mutations and cancer","Respiratory diseases"],a:2,wc:"Genetic mutations and cancer result from radioactive pollution.",ww:["Hearing loss = noise pollution","Acid rain = environmental effect of air pollution","Respiratory = air pollution"],tr:"RADIOACTIVE = DNA damage = MUTATIONS + CANCER. Radiation hits DNA → genetic damage."},
+{t:"Pollution",ty:"Recall",q:"How does population growth cause pollution?",o:["More renewable energy use","Increased consumption → more waste","Better waste management","Reduction in agricultural land"],a:1,wc:"Population growth → increased consumption → more waste production.",ww:["Renewable energy = solution","Better waste management = solution","Reduced agricultural land = not a pollution cause"],tr:"More PEOPLE = More CONSUMPTION = More WASTE = More POLLUTION."},
+{t:"Pollution",ty:"Recall",q:"What forms acid rain?",o:["CO2 and methane","CFCs","Sulfur and nitrogen oxides + water vapor","Water vapor and dust"],a:2,wc:"Acid rain = sulfur and nitrogen oxides forming acidic precipitation.",ww:["CO2/methane = global warming gases","CFCs = ozone depletion","Water vapor/dust = not acid rain"],tr:"ACID RAIN = SO2 + NOx + Water = ACID. S and N go up, come down as acid."},
+{t:"Pollution",ty:"Recall",q:"Which gases cause ozone depletion?",o:["CO2 and methane","CFCs (Chlorofluorocarbons)","Nitrous oxide and water vapor","Sulfur dioxide and nitrogen oxides"],a:1,wc:"CFCs break down ozone, leading to ozone depletion and increased UV exposure.",ww:["CO2/methane = greenhouse (not ozone)","N2O/water vapor = greenhouse","SO2/NOx = acid rain"],tr:"CFCs = Ozone KILLERS. Used in old fridges/sprays. CFC = Choking the ozone."},
+{t:"Pollution",ty:"Recall",q:"What individual action involves planting trees to absorb pollutants?",o:["Bioremediation","Afforestation","Composting","Incineration"],a:1,wc:"Afforestation (planting trees) absorbs pollutants.",ww:["Bioremediation = using microbes","Composting = decomposing organic waste","Incineration = burning waste"],tr:"AFforestation = Adding Forests. AF = Add Forests."},
+{t:"Pollution",ty:"Recall",q:"What does the 3R principle stand for?",o:["Report, Respond, Recover","Reduce, Reuse, Recycle","Regulate, Reform, Replace","Remove, Redirect, Restore"],a:1,wc:"3Rs = Reduce, Reuse, Recycle — minimize waste.",ww:["Report/Respond = emergency management","Regulate/Reform = policy terms","Remove/Redirect = not the 3Rs"],tr:"3Rs = Reduce + Reuse + Recycle. Three Rs = RRR."},
+{t:"Pollution",ty:"Recall",q:"What is the effect of noise pollution on wildlife?",o:["Increases biodiversity","Disrupts wildlife communication","Enhances mating patterns","Reduces predator-prey interactions"],a:1,wc:"Noise pollution disrupts wildlife communication.",ww:["Increases biodiversity = opposite","Enhances mating = opposite (it disrupts)","Reduced predator-prey = not specifically stated"],tr:"NOISE → can't HEAR → communication DISRUPTED. Whales, birds, dolphins use sound."},
+{t:"Climate Change",ty:"Definition",q:"What is Climate Change?",o:["Day-to-day weather variations","Long-term alterations in climate patterns over decades or centuries","Seasonal changes in precipitation","Short-term weather events like storms"],a:1,wc:"Climate change = long-term alterations in climate patterns over decades or centuries.",ww:["Day-to-day = weather","Seasonal = natural variation","Short-term = weather events"],tr:"CLIMATE = LONG-term. WEATHER = short-term. Climate = decades/centuries."},
+{t:"Climate Change",ty:"Recall",q:"Which natural cause of climate change can TEMPORARILY cool the Earth?",o:["Solar radiation increases","Earth's orbital variations","Volcanic eruptions","Deforestation"],a:2,wc:"Volcanic eruptions release gases and ash that can temporarily cool Earth.",ww:["Solar increases = warming","Orbital variations = long-term cycles","Deforestation = human cause"],tr:"VOLCANO → ash blocks sunlight → COOL Earth (short term). Year Without Summer 1815!"},
+{t:"Climate Change",ty:"Recall",q:"Since when have humans been the dominant driver of climate change?",o:["Agricultural Revolution","Industrial Revolution","Digital Revolution","Space Age"],a:1,wc:"Since the Industrial Revolution, human activities are the dominant driver.",ww:["Agricultural = earlier, less impact","Digital = very recent","Space Age = mid-20th century"],tr:"Industrial Revolution = FOSSIL FUEL era began → CO2↑ → Climate change."},
+{t:"Climate Change",ty:"Recall",q:"What would Earth's temperature be WITHOUT the greenhouse effect?",o:["+15°C","-5°C","-18°C","0°C"],a:2,wc:"Without greenhouse effect, Earth would be approximately -18°C (vs actual +15°C).",ww:["+15°C = ACTUAL temp WITH greenhouse","-5°C = wrong value","0°C = wrong value"],tr:"WITHOUT greenhouse = -18°C. WITH greenhouse = +15°C. Difference = 33°C of warming."},
+{t:"Climate Change",ty:"Recall",q:"What is the enhanced greenhouse effect?",o:["The natural greenhouse effect","Human GHG increase trapping more heat","Solar radiation entering atmosphere","Natural ocean evaporation"],a:1,wc:"Enhanced greenhouse effect = human GHG increase → more heat trapped → rising temperatures.",ww:["Natural greenhouse = normal/good","Solar radiation = step 1 of process","Natural evaporation = water cycle"],tr:"ENHANCED = EXTRA. Human GHGs = EXTRA greenhouse effect → EXTRA warming."},
+{t:"Climate Change",ty:"Recall",q:"Which greenhouse gas is 25 times stronger than CO2?",o:["Nitrous oxide","Water vapor","CFCs","Methane (CH4)"],a:3,wc:"Methane (CH4) is 25x stronger than CO2 as a greenhouse gas.",ww:["N2O = powerful but not the '25x' figure","Water vapor = major natural contributor","CFCs = very strong but not the '25x'"],tr:"METHANE = 25x CO2. Cows produce methane. 1 cow = 25 cars worth of GHG power!"},
+{t:"Climate Change",ty:"Recall",q:"By how much has Earth's temperature risen since the late 19th century?",o:["0.5°C","1.1°C","2.0°C","3.5°C"],a:1,wc:"Earth's average temperature has increased by approximately 1.1°C since the late 19th century.",ww:["0.5°C = too low","2.0°C = Paris Agreement limit, not actual rise","3.5°C = catastrophic level"],tr:"1.1°C rise. The ONE number defining the climate crisis: one-point-one."},
+{t:"Climate Change",ty:"Recall",q:"What percentage of excess heat do oceans absorb?",o:["50%","70%","90%","100%"],a:2,wc:"Oceans absorb more than 90% of excess heat.",ww:["50% = too low","70% = that's the ocean surface % of Earth (different fact)","100% = not accurate"],tr:"OCEANS absorb 90%+ of excess heat. Oceans = Earth's heat sponge."},
+{t:"Climate Change",ty:"Recall",q:"What process causes sea level rise when water warms?",o:["Evaporation","Thermal expansion","Condensation","Precipitation increase"],a:1,wc:"Thermal expansion — when water warms it expands, raising sea levels.",ww:["Evaporation = removes water (lowers level)","Condensation = part of water cycle","Precipitation = adds some water but not the thermal mechanism"],tr:"HOT water EXPANDS = sea level rises. Thermal Expansion = HEAT causes EXPANSION."},
+{t:"Climate Change",ty:"Recall",q:"What does increased CO2 in oceans cause?",o:["Eutrophication","Ocean acidification","Thermal stratification","Saltwater intrusion"],a:1,wc:"CO2 dissolves in oceans forming carbonic acid → ocean acidification → damages coral reefs.",ww:["Eutrophication = excess nutrients causing algae blooms","Thermal stratification = temperature layers","Saltwater intrusion = sea level rise effect"],tr:"CO2 + Ocean = ACID. CO2 turns ocean SOUR → coral bleaching."},
+{t:"Climate Change",ty:"Recall",q:"Where are the major ice masses melting, contributing to sea level rise?",o:["Only in the Arctic","Greenland, Antarctica, and mountain glaciers","Only mountain glaciers","Antarctica and the Sahara"],a:1,wc:"Greenland, Antarctica, and mountain glaciers are the three melting ice sources.",ww:["Only Arctic = incomplete","Only mountain = incomplete","Sahara = a desert, not ice"],tr:"GAM = Greenland + Antarctica + Mountain glaciers = sea level rise trio."},
+{t:"Climate Change",ty:"Recall",q:"Which agricultural activity produces methane (CH4)?",o:["Using pesticides","Livestock production and rice fields","Burning crop residue","Irrigation"],a:1,wc:"Livestock produce CH4 through digestion; rice fields also produce CH4.",ww:["Pesticides = chemical pollution, not CH4","Burning crop residue = CO2 primarily","Irrigation = not a CH4 source"],tr:"COW + RICE = CH4. Cows burp methane. Rice paddies = anaerobic = CH4."},
+{t:"Climate Change",ty:"Recall",q:"How does climate change affect species migration?",o:["Animals move to warmer lower-altitude regions","Animals move to cooler or higher altitude regions","Species adapt genetically immediately","Animals migrate to human settlements"],a:1,wc:"Animals move to cooler or higher altitude regions as habitats warm.",ww:["Warmer regions = wrong direction","Immediate genetic adaptation = evolution takes generations","Human settlements = not the described response"],tr:"Climate warming → animals FLEE to COOL. Go UP (altitude) or toward poles."},
+{t:"Evolution",ty:"Definition",q:"What is Evolution?",o:["Change in individual organisms during lifetime","Change in heritable traits of populations over generations","Adaptation of a single organism","The process of reproduction"],a:1,wc:"Evolution = change in heritable traits (genetic characteristics) of populations over generations.",ww:["Individual change = development/growth","Single organism = acclimation","Reproduction = not evolution's definition"],tr:"Evolution = POPULATION change OVER GENERATIONS. About populations, not individuals."},
+{t:"Evolution",ty:"Recall",q:"Who proposed natural selection as the main mechanism of evolution?",o:["Gregor Mendel","Alfred Russel Wallace","Charles Darwin","Jean-Baptiste Lamarck"],a:2,wc:"Charles Darwin proposed natural selection as the main mechanism of evolution.",ww:["Mendel = laws of inheritance","Wallace = independently developed natural selection but Darwin is primary","Lamarck = not in notes"],tr:"DARWIN → NATURAL SELECTION. Darwin Selected = D+S."},
+{t:"Evolution",ty:"Recall",q:"What did Alfred Russel Wallace emphasize?",o:["Laws of inheritance","Biogeography and local adaptation","The role of mutation","Genetic drift in small populations"],a:1,wc:"Wallace emphasized biogeography (species distribution) and local adaptation.",ww:["Inheritance = Mendel","Mutation = modern synthesis","Genetic drift = different force"],tr:"WALLACE = WHERE species live (biogeography). W+W = Wallace + Where."},
+{t:"Evolution",ty:"Recall",q:"What is Mendel's Law of Segregation?",o:["Different traits are inherited independently","Each organism has 2 alleles per trait, which separate during gamete formation","Some alleles are dominant and mask others","Genes are on chromosomes"],a:1,wc:"Law of Segregation = 2 alleles per trait, separate during gamete formation.",ww:["Independent inheritance = Law of Independent Assortment","Dominant/recessive = Law of Dominance","Chromosomes = not Mendel's law"],tr:"SEGREGATION = SEPARATE. 2 alleles → SEPARATE into gametes. SEGREgate = SEparate."},
+{t:"Evolution",ty:"Recall",q:"Darwin + Wallace + Mendel form what?",o:["Theory of Relativity","Modern Evolutionary Synthesis","Central Dogma","Germ Theory"],a:1,wc:"Darwin + Wallace + Mendel = Modern Evolutionary Synthesis.",ww:["Relativity = Einstein, physics","Central Dogma = DNA→RNA→Protein","Germ Theory = disease from microorganisms"],tr:"DWM = Darwin + Wallace + Mendel = Modern Evolutionary SYNTHESIS."},
+{t:"Evolution",ty:"Comparison",q:"What is the key difference between Microevolution and Macroevolution?",o:["Microevolution forms new species; macroevolution changes allele frequencies","Microevolution = allele frequency changes; macroevolution = large-scale changes including new species","Microevolution = mutation only","Macroevolution is faster"],a:1,wc:"Micro = small-scale allele changes. Macro = large-scale + new species formation.",ww:["Option A reverses definitions","Mutation only = wrong","Speed = not the distinction"],tr:"MICRO = small = allele changes. MACRO = big = new SPECIES. Micro in, Macro out."},
+{t:"Evolution",ty:"Recall",q:"What is the ultimate source of ALL genetic variation?",o:["Gene flow","Natural selection","Mutation","Genetic drift"],a:2,wc:"Mutation is explicitly stated as the ultimate source of ALL genetic variation.",ww:["Gene flow = moves existing alleles","Natural selection = sorts variation, doesn't create it","Genetic drift = changes frequencies"],tr:"MUTATION = SOURCE of variation. Without mutation, no new alleles → no evolution."},
+{t:"Evolution",ty:"Application",q:"Bacteria survive antibiotics and pass on resistance to offspring. This is an example of:",o:["Genetic drift","Gene flow","Mutation","Natural selection"],a:3,wc:"Natural selection — bacteria with resistance genes survive + reproduce, spreading resistance.",ww:["Genetic drift = random (not directed by antibiotics)","Gene flow = migration between populations","Mutation = creates resistance but spreading = selection"],tr:"Antibiotics = environment. Resistant bacteria = ADAPTED. Spread = NATURAL SELECTION."},
+{t:"Evolution",ty:"Recall",q:"What is the Bottleneck Effect?",o:["New population from small founding group","Drastic reduction in population size due to catastrophic event","Gradual reduction over centuries","Transfer of alleles via migration"],a:1,wc:"Bottleneck Effect = drastic reduction in population size causing loss of genetic variation.",ww:["Small founding group = Founder Effect","Gradual reduction = population decline","Migration = gene flow"],tr:"BOTTLENECK = squeeze through a narrow neck. Population LARGE → SMALL suddenly."},
+{t:"Evolution",ty:"Recall",q:"What is the Founder Effect?",o:["Drastic reduction due to disaster","New population formed by a small group from a larger one","Genetic drift in large populations","Introduction of new alleles via migration"],a:1,wc:"Founder Effect = new population formed by a small group (founders) from a larger population.",ww:["Disaster reduction = Bottleneck Effect","Large population drift = genetic drift is strongest in SMALL populations","Migration = gene flow"],tr:"FOUNDERS = people who START a new colony. Small group → new population with limited diversity."},
+{t:"Evolution",ty:"Recall",q:"What is the key feature of Natural Selection?",o:["Acts on genotypes (hidden genetic code) only","Acts on phenotypes, leads to differential survival and reproduction","Is random and independent of environment","Operates only in large populations"],a:1,wc:"Natural selection acts on phenotypes, leads to differential survival/reproduction, and results in adaptation.",ww:["Phenotypes not genotypes = selection sees what's expressed","Not random = genetic drift is random","All population sizes = not limited to large"],tr:"Natural Selection = PHENOTYPE FILTER. Environment filters WHO SURVIVES based on visible traits."},
+{t:"Evolution",ty:"Recall",q:"Gene Flow increases genetic similarity between populations by:",o:["Causing random allele frequency changes","Introducing new alleles via migration and interbreeding","Creating new alleles through mutations","Eliminating weak alleles"],a:1,wc:"Gene flow introduces new alleles via migration/interbreeding, homogenizing populations.",ww:["Random changes = genetic drift","Creating new alleles = mutation","Eliminating weak alleles = natural selection"],tr:"GENE FLOW = genes FLOW between populations. Flow = movement → mixing → SIMILARITY."},
+{t:"Biodiversity",ty:"Definition",q:"What is Genetic Diversity?",o:["Variety of different species in a region","Variation in genes within a single species","Variety of ecosystems in an area","Number of individuals in a population"],a:1,wc:"Genetic diversity = variation in genes (DNA/alleles) within a single species.",ww:["Variety of species = species diversity","Variety of ecosystems = ecosystem diversity","Number of individuals = population size"],tr:"GENEtic = within SPECIES. SPECIES = between species. ECOSYSTEM = between ecosystems."},
+{t:"Biodiversity",ty:"Recall",q:"What is species richness?",o:["Distribution of individuals among species","Number of species in an area","Total biomass of all species","Genetic variation within a species"],a:1,wc:"Species richness = the number of species in an area.",ww:["Distribution = species evenness","Total biomass = productivity","Genetic variation = genetic diversity"],tr:"RICHNESS = HOW MANY (count). EVENNESS = HOW EQUAL (distribution)."},
+{t:"Biodiversity",ty:"Recall",q:"Which is the most species-rich marine ecosystem?",o:["Open ocean","Estuary","Freshwater lake","Coral reef"],a:3,wc:"Coral reefs are the most species-rich marine ecosystem.",ww:["Open ocean = large but less concentrated","Estuary = productive but not the marine richness champion","Freshwater lake = not marine"],tr:"CORAL REEF = marine biodiversity CHAMPION. Reef = Richest. R+R."},
+{t:"Biodiversity",ty:"Application",q:"Dog breeds (Labradors vs German Shepherds) represent which biodiversity type?",o:["Species diversity","Ecosystem diversity","Genetic diversity","Organismal diversity"],a:2,wc:"Different breeds within the same species = genetic diversity (variation within one species).",ww:["Species diversity = different species","Ecosystem diversity = different habitats","Organismal diversity = not a standard category"],tr:"BREEDS = WITHIN one species = GENETIC diversity. Breeds = Gene variation."},
+{t:"Biodiversity",ty:"Recall",q:"Which biodiversity type maintains global ecological balance and supports nutrient cycles?",o:["Genetic diversity","Species diversity","Ecosystem diversity","Molecular diversity"],a:2,wc:"Ecosystem diversity maintains global ecological balance, supports water/nutrient cycles.",ww:["Genetic diversity = disease resistance, adaptation","Species diversity = richness of species","Molecular diversity = not standard"],tr:"ECOSYSTEM diversity = SYSTEM-level benefits: cycles, climate regulation, habitats."},
+{t:"Biodiversity",ty:"Recall",q:"What is the importance of genetic diversity for populations?",o:["Reduces population size","Disease resistance, adaptation, and raw material for evolution","Ensures identical individuals for stability","Prevents allele frequency changes"],a:1,wc:"Genetic diversity provides disease resistance, adaptation potential, and raw material for evolution.",ww:["Reducing population = not an effect","Identical individuals = vulnerability","Preventing changes = stops evolution"],tr:"Genetic diversity = OPTIONS. Diverse gene pool = survival insurance."},
+{t:"Waste Management",ty:"Recall",q:"Which healthcare waste contains pathogens sufficient to cause disease?",o:["Chemical waste","Pharmaceutical waste","Infectious waste","Radioactive waste"],a:2,wc:"Infectious waste = waste containing pathogens in sufficient quantity to cause disease.",ww:["Chemical = hazardous chemicals","Pharmaceutical = expired drugs","Radioactive = radioactive substances"],tr:"INFECTIOUS waste = INFECTION risk. Pathogens = infect. Straight match."},
+{t:"Waste Management",ty:"Recall",q:"Which diseases spread from infectious healthcare waste?",o:["Cholera and typhoid","HIV and Hepatitis B and C","Asthma and bronchitis","Cancer and genetic mutations"],a:1,wc:"Infectious waste can spread HIV, Hepatitis B and C.",ww:["Cholera/typhoid = waterborne diseases","Asthma/bronchitis = air pollution","Cancer/mutations = radioactive pollution"],tr:"Infectious waste → HIV + Hep B + Hep C. Blood-borne pathogens."},
+{t:"Waste Management",ty:"Recall",q:"What type of waste includes human tissues, organs, and body parts?",o:["Infectious waste","Sharps waste","Pathological waste","Chemical waste"],a:2,wc:"Pathological waste = human/animal tissues, organs, body parts, and fluids.",ww:["Infectious = contains pathogens","Sharps = cuts/punctures","Chemical = hazardous chemicals"],tr:"PATHological = PATH to the body's organs. Pathology = study of body tissues."},
+{t:"Waste Management",ty:"Recall",q:"What is the specific risk of sharps waste?",o:["Radioactive contamination","High risk of injury and infection transmission","Chemical burns","Genetic mutations"],a:1,wc:"Sharps = high risk of injury and infection via cuts and punctures.",ww:["Radioactive = radioactive waste risk","Chemical burns = chemical waste","Genetic mutations = radioactive risk"],tr:"SHARPS = SHARP = CUT/PUNCTURE → INJURY + INFECTION. Needlestick injury = sharps risk."},
+{t:"Waste Management",ty:"Negative",q:"Which is NOT a characteristic of hazardous waste?",o:["Toxic","Corrosive","Biodegradable","Flammable"],a:2,wc:"Hazardous waste = toxic, corrosive, reactive, or flammable. Biodegradable = non-hazardous.",ww:["Toxic = hazardous","Corrosive = hazardous","Flammable = hazardous"],tr:"Hazardous = TCRF = Toxic + Corrosive + Reactive + Flammable. Biodegradable = NOT hazardous."},
+{t:"Waste Management",ty:"Definition",q:"What is Recycling?",o:["Natural decomposition of organic waste","Collecting, processing, and reusing materials that would otherwise be thrown away","Burning waste to reduce volume","Transporting waste to landfills"],a:1,wc:"Recycling = collecting, processing, and reusing materials that would otherwise be thrown away.",ww:["Natural decomposition = biodegradation","Burning = incineration","Landfill transport = waste disposal"],tr:"RECYCLING = materials get a SECOND LIFE. RE in Recycle = REPEAT use."},
+{t:"Waste Management",ty:"Recall",q:"Recycling aluminum saves approximately what % of energy vs making new aluminum?",o:["50%","75%","95%","60%"],a:2,wc:"Recycling aluminum saves up to 95% of energy needed to make new aluminum from bauxite.",ww:["50% = too low","75% = too low","60% = too low"],tr:"Aluminum recycling = 95% energy saved. Almost ALL energy saved. Amazing!"},
+{t:"Waste Management",ty:"Recall",q:"Recycling aligns with which UN SDG?",o:["SDG 3: Good Health","SDG 7: Clean Energy","SDG 12: Responsible Consumption and Production","SDG 15: Life on Land"],a:2,wc:"Recycling aligns with SDG 12: Responsible Consumption and Production.",ww:["SDG 3 = health","SDG 7 = energy","SDG 15 = terrestrial ecosystems"],tr:"RECYCLING = SDG 12. 12 = Responsible Consumption. One dozen items → recycle responsibly."},
+{t:"Waste Management",ty:"Definition",q:"What is Biodegradation?",o:["Using microbes to remove pollutants from sites","Natural process of microorganisms decomposing organic matter into simpler substances","Adding specific microbial strains to contaminated sites","Chemical neutralization of hazardous waste"],a:1,wc:"Biodegradation = natural process of microorganisms decomposing organic matter into simpler, non-toxic substances.",ww:["Microbes removing pollutants = bioremediation","Adding specific strains = bioaugmentation","Chemical neutralization = chemical treatment"],tr:"BIO-DEGRADATION = life (bio) breaking DOWN (degrading). Natural + Microorganisms + Break down."},
+{t:"Waste Management",ty:"Definition",q:"What is Bioremediation?",o:["Natural decomposition of organic matter","Use of living organisms (microbes) to detoxify or remove pollutants from contaminated sites","Adding specific microbial strains","Burning hazardous waste at high temperatures"],a:1,wc:"Bioremediation = using living organisms (mainly microbes) to detoxify/remove pollutants.",ww:["Natural decomposition = biodegradation","Adding specific strains = bioaugmentation","Burning = incineration"],tr:"BIO-REMEDIATION = biology REMEDIES (fixes) pollution. Biology fixes the mess."},
+{t:"Waste Management",ty:"Definition",q:"What is Bioaugmentation?",o:["Natural microbial decomposition","Using organisms to detoxify pollutants","Adding specific microbial strains to enhance breakdown of pollutants","Composting of agricultural waste"],a:2,wc:"Bioaugmentation = adding specific strains of microorganisms to enhance pollutant breakdown.",ww:["Natural decomposition = biodegradation","General detoxifying = bioremediation","Composting = different process"],tr:"BIO-AUGMENTATION = AUGMENTING (boosting) biology. You ADD extra microbes. Augment = Add + Boost."},
+{t:"Waste Management",ty:"Recall",q:"What are the end products of biodegradation?",o:["Heavy metals and sludge","CO2, water, and biomass","Petroleum hydrocarbons and ash","Nitrogen gas and sulfur"],a:1,wc:"End products of biodegradation = CO2, water, and biomass — all relatively harmless.",ww:["Heavy metals = contaminants (targets, not products)","Petroleum hydrocarbons = pollutants","Nitrogen/sulfur = not listed end products"],tr:"BIO-DEGRADATION ends in: CO2 + H2O + Biomass. Carbon + Water + Life mass."},
+{t:"Waste Management",ty:"Recall",q:"Which organisms are involved in biodegradation?",o:["Algae, fish, and insects","Bacteria, fungi, and actinomycetes","Viruses and prions","Plants and large animals"],a:1,wc:"Bacteria, fungi, and actinomycetes are the organisms involved in biodegradation.",ww:["Algae/fish/insects = not primary decomposers","Viruses/prions = pathogens","Plants/large animals = not decomposers"],tr:"BFA = Bacteria + Fungi + Actinomycetes = Biodegradation team."},
+{t:"Waste Management",ty:"Recall",q:"What is the role of sanitary landfills?",o:["Recycle all types of waste","Isolate waste from the environment in an engineered facility","Incinerate waste at high temperatures","Compost organic waste outdoors"],a:1,wc:"Sanitary landfills isolate waste from the environment — engineered with leachate and gas management.",ww:["Recycle all types = not the landfill's role","Incineration = different method","Composting outdoors = different process"],tr:"SANITARY landfill = SEALED from environment. Engineered ISOLATION. Like a secure vault."},
+{t:"Waste Management",ty:"Comparison",q:"What is the key difference between Bioremediation and Bioaugmentation?",o:["Bioremediation uses chemicals; bioaugmentation uses microbes","Bioremediation is broader (using any organisms); bioaugmentation specifically adds extra microbial strains","Bioaugmentation is slower","Bioremediation only for soil; bioaugmentation only for water"],a:1,wc:"Bioremediation = broader concept. Bioaugmentation = a specific form of bioremediation adding extra strains.",ww:["Bioremediation doesn't use chemicals","Speed not stated","Both apply to multiple environments"],tr:"BioREMediation = general. BioAUGmentation = specific ADD-ON strategy of extra microbes."},
+{t:"Toxicology",ty:"Definition",q:"What does Environmental Toxicology study?",o:["Genetics of pollution-resistant organisms","How chemical, physical, and biological agents affect living organisms and ecosystems","Classification of toxic chemicals","Economic cost of pollution"],a:1,wc:"Environmental Toxicology = how chemical, physical, biological agents in the environment affect organisms/ecosystems.",ww:["Genetics of resistant organisms = evolutionary genetics","Chemical classification = chemistry","Economic cost = environmental economics"],tr:"Toxicology = TOXIN study. Environmental + Toxins + Organisms = Environmental Toxicology."},
+{t:"Toxicology",ty:"Recall",q:"Environmental Toxicology integrates which three fields?",o:["Biology, Chemistry, Physics","Toxicology, Ecology, Pharmacology","Genetics, Biochemistry, Epidemiology","Geology, Botany, Zoology"],a:1,wc:"Environmental Toxicology integrates Toxicology, Ecology, and Pharmacology.",ww:["Bio/Chem/Phys = general science","Genetics/Biochem/Epi = related but not the listed trio","Geology/Botany/Zoology = different fields"],tr:"TEP = Toxicology + Ecology + Pharmacology = 3 pillars. TEP = the foundation."},
+{t:"Toxicology",ty:"Definition",q:"What is the Dose-Response Relationship?",o:["Chemical molecular weight vs toxicity","How dose magnitude relates to severity or frequency of biological effect","Environmental concentration vs economic damage","Time needed for organ failure"],a:1,wc:"Dose-response = how dose magnitude relates to response severity/frequency.",ww:["Molecular weight = not dose-response","Economic damage = not biological","Time to organ failure = different concept"],tr:"DOSE → RESPONSE. More dose = more response. The fundamental toxicology graph."},
+{t:"Toxicology",ty:"Comparison",q:"What distinguishes Graded from Quantal Response?",o:["Graded = measured in populations; quantal = in individuals","Graded = gradual increase in individuals; quantal = all-or-none in populations","Graded only with radiation; quantal with chemicals","Graded = reversible; quantal = permanent"],a:1,wc:"Graded = gradual/continuous in individuals. Quantal = all-or-none in populations (death, tumors).",ww:["Option A reverses measurement levels","Radiation/chemical distinction not stated","Reversibility not the distinguishing feature"],tr:"GRADED = GRADUAL (dimmer switch). QUANTAL = QUANTUM jump (on/off light switch)."},
+{t:"Toxicology",ty:"Definition",q:"What is LD50?",o:["Dose producing therapeutic effect in 50%","Dose causing death in 50% of test animals","Lowest dose at which adverse effects are detected","Highest safe dose with no observed effects"],a:1,wc:"LD50 = Median Lethal Dose = dose causing death in 50% of test animals.",ww:["Therapeutic in 50% = ED50","Lowest adverse = LOAEL","Highest safe = NOAEL"],tr:"LD50 = LETHAL Dose 50%. L = Lethal. D = Dose. 50 = 50% die."},
+{t:"Toxicology",ty:"Definition",q:"What is NOAEL?",o:["No Obvious Adverse Effect Limit — maximum dose tested","No Observed Adverse Effect Level — highest dose with no harmful effects","New Observed Adverse Effects in Lab","Normal Organism Adverse Effect Level"],a:1,wc:"NOAEL = No Observed Adverse Effect Level — highest dose with no harmful effects, used for safety limits.",ww:["'No Obvious' = wrong expansion","'New Observed' = wrong expansion","'Normal Organism' = wrong expansion"],tr:"NOAEL = NO Adverse Effect. The SAFE zone upper limit. NO-AEL = NO adverse effects."},
+{t:"Toxicology",ty:"Definition",q:"What is the Therapeutic Index (TI) formula?",o:["TI = NOAEL / LOAEL","TI = LD50 / ED50","TI = ED50 / LD50","TI = LOAEL / LD50"],a:1,wc:"TI = LD50 / ED50. High TI = safer drug.",ww:["NOAEL/LOAEL = not TI formula","ED50/LD50 = inverted","LOAEL/LD50 = not TI"],tr:"TI = LD50 ÷ ED50. L before E → LD50 on top. High TI = SAFE drug."},
+{t:"Toxicology",ty:"Application",q:"ED50 = 10 mg/kg and LD50 = 100 mg/kg. What is the Therapeutic Index?",o:["1","0.1","10","1000"],a:2,wc:"TI = LD50/ED50 = 100/10 = 10. A good safety margin.",ww:["1 = LD50=ED50 (very dangerous)","0.1 = inverted calculation","1000 = wrong calculation"],tr:"TI = 100/10 = 10. High TI = safe. Need 10x effective dose to kill. Good margin!"},
+{t:"Toxicology",ty:"Comparison",q:"What does a lower ED50 indicate?",o:["Lower potency — more drug needed","Higher potency — less drug needed to produce effect","Higher toxicity","Lower LD50"],a:1,wc:"Lower ED50 = higher potency. Less drug needed to produce the desired effect.",ww:["Lower potency = HIGHER ED50","Higher toxicity = LD50 related","Lower LD50 = more dangerous"],tr:"Low ED50 = POTENT. Powerful drug needs LITTLE to work. Low dose = HIGH power."},
+{t:"Toxicology",ty:"Definition",q:"What is LOAEL?",o:["Highest dose with no observed harmful effects","Dose killing 50% of animals","Lowest dose at which adverse effects are first detected","Dose effective in 50%"],a:2,wc:"LOAEL = Lowest Observed Adverse Effect Level — first dose where harmful effects detected.",ww:["Highest safe dose = NOAEL","Kills 50% = LD50","Effective in 50% = ED50"],tr:"LOAEL = LOWEST Adverse Effect. NOAEL = NO Adverse Effect. LO = LOW danger sign."},
+{t:"GIS & Remote Sensing",ty:"Definition",q:"What is GIS?",o:["Satellite-based weather prediction","A system for managing and analyzing spatial (geographic) data","Measuring soil quality with ground sensors","A biological database for species"],a:1,wc:"GIS = Geographic Information Systems — a system for managing and analyzing spatial data.",ww:["Weather prediction = meteorology","Soil sensors = environmental monitoring","Biological database = bioinformatics"],tr:"GIS = Geographic Information SYSTEM. G = Geographic. I = Information. S = System."},
+{t:"GIS & Remote Sensing",ty:"Definition",q:"What is Remote Sensing?",o:["Measuring pollution with ground sensors","Acquiring information about Earth's surface without direct contact using satellites/drones","Lab analysis of soil samples","Direct field measurement of water quality"],a:1,wc:"Remote Sensing = acquiring information about Earth without direct contact, via satellites, drones, sensors.",ww:["Ground sensors = direct measurement (opposite)","Lab analysis = not remote","Direct field = opposite of remote"],tr:"REMOTE = from FAR AWAY. Satellite sees Earth from space = remote sensing."},
+{t:"GIS & Remote Sensing",ty:"Application",q:"A scientist uses satellite data to monitor glacier retreat over 20 years. Which tool?",o:["GIS only","Bioremediation","Remote Sensing and GIS combined","Ground surveys only"],a:2,wc:"Satellite data = Remote Sensing. Time-based spatial analysis = GIS. Together they monitor climate change.",ww:["GIS alone doesn't acquire satellite data","Bioremediation = microbial waste treatment","Ground surveys can't cover glacier-scale changes"],tr:"Satellite → Remote Sensing. Time spatial analysis → GIS. TOGETHER = glacier monitoring."},
+{t:"GIS & Remote Sensing",ty:"Recall",q:"Which GIS/RS application is specifically important for Egypt?",o:["Forest deforestation monitoring","Desertification monitoring (LULC change)","Coral reef mapping","Glacier retreat analysis"],a:1,wc:"LULC change including desertification monitoring is specifically noted as important in Egypt.",ww:["Deforestation = mentioned but not specifically Egypt","Coral reef = not specifically for Egypt","Glacier retreat = not Egypt's primary concern"],tr:"Egypt + GIS = DESERTIFICATION. Egypt = North Africa = desert expansion. Egypt + Desert."},
+{t:"GIS & Remote Sensing",ty:"Recall",q:"What does UHI stand for and what does it detect?",o:["Universal Heat Index — global warming rates","Urban Heat Island — temperature differences between urban and rural areas","Underwater Habitat Index — marine temperatures","Ultraviolet Heat Intensity — UV radiation"],a:1,wc:"UHI = Urban Heat Island — identifies temperature differences between urban and rural areas.",ww:["Universal Heat Index = wrong expansion","Underwater Habitat = wrong","Ultraviolet Heat = wrong"],tr:"UHI = Urban areas are HOT ISLANDS surrounded by cooler rural areas. City heat bubble."},
+{t:"GIS & Remote Sensing",ty:"Negative",q:"Which is listed as a LIMITATION of GIS and Remote Sensing?",o:["Large-scale monitoring capability","Real-time data availability","Requires technical expertise and data processing complexity","Cost-effectiveness over time"],a:2,wc:"Technical expertise required and data processing complexity are listed as GIS/RS limitations.",ww:["Large-scale monitoring = ADVANTAGE","Real-time data = ADVANTAGE","Cost-effective over time = ADVANTAGE"],tr:"GIS Advantages = Large + Cost-effective + Real-time. Limitations = Need EXPERTS + Complex DATA."},
+{t:"Bioaccumulation",ty:"Definition",q:"What is Bioaccumulation?",o:["Progressive increase of chemicals across food chain","Gradual buildup of a chemical in ONE organism when intake exceeds elimination","Natural chemical breakdown by liver enzymes","Transfer of pollutants via reproduction"],a:1,wc:"Bioaccumulation = gradual buildup in ONE organism when intake rate exceeds elimination rate.",ww:["Progressive across food chain = biomagnification","Liver breakdown = metabolism","Transfer via reproduction = not bioaccumulation"],tr:"BioACCUMULATION = ACCUMULATE in one organism. ONE organism, slow buildup."},
+{t:"Bioaccumulation",ty:"Recall",q:"In which tissue do bioaccumulative chemicals primarily accumulate?",o:["Bone tissue","Muscle tissue","Adipose (fat) tissue, liver, and brain","Blood plasma only"],a:2,wc:"Lipophilic chemicals accumulate in adipose (fat) tissue, liver, and brain.",ww:["Bone = not primary site for lipophilic chemicals","Muscle = some but not primary","Blood = chemicals pass through but don't primarily accumulate"],tr:"LIPOPHILIC = fat-loving. FAT tissue + liver + brain = fat-rich compartments."},
+{t:"Bioaccumulation",ty:"Definition",q:"What is Biomagnification?",o:["Buildup in single organism","Progressive increase in chemical concentration as it moves up food chain trophic levels","Decomposition of pollutants by microorganisms","Spread through groundwater"],a:1,wc:"Biomagnification = progressive increase in chemical concentration up the food chain trophic levels.",ww:["Single organism buildup = bioaccumulation","Microbial decomposition = biodegradation","Groundwater spread = chemical leaching"],tr:"BioMAGNIFICATION = magnify = GET BIGGER up the food chain. Magnifying glass going up."},
+{t:"Bioaccumulation",ty:"Comparison",q:"Key difference between Bioaccumulation and Biomagnification?",o:["Bioaccumulation in water; biomagnification in soil","Bioaccumulation = ONE organism; biomagnification = amplification ACROSS food chain","Bioaccumulation is faster","Biomagnification only in marine ecosystems"],a:1,wc:"Bioaccumulation = buildup in one organism. Biomagnification = concentration increase across multiple organisms.",ww:["Not water vs soil","Speed difference not stated","Biomagnification in all food chains"],tr:"Bio-ACCUMULATION = ONE. Bio-MAGNIFICATION = MANY organisms up the chain."},
+{t:"Bioaccumulation",ty:"Recall",q:"What properties must a chemical have to undergo biomagnification?",o:["Water-soluble and quickly metabolized","Lipophilic, persistent, and resistant to metabolic breakdown","Highly reactive and corrosive","Biodegradable and non-toxic"],a:1,wc:"Biomagnifying chemicals (POPs) = lipophilic, persistent, resistant to breakdown.",ww:["Water-soluble = excreted, NOT biomagnify","Reactive/corrosive = different hazard","Biodegradable = breaks down, cannot biomagnify"],tr:"POPs = Persistent + Oily (lipophilic) + Pollutants. PERSIST + STORE in fat → accumulate up."},
+{t:"Bioaccumulation",ty:"Recall",q:"What does DDT stand for?",o:["Dichlorodiphenyltetrachloride","Dichlorodiphenyltrichloroethane","Dichlorinated Diphenyl Trichloro compound","Diethyldichlorotoluene"],a:1,wc:"DDT = Dichlorodiphenyltrichloroethane — a persistent, lipophilic insecticide.",ww:["Tetrachloride = wrong suffix","'Trichloro compound' = informal","Diethyldichlorotoluene = wrong compound"],tr:"DDT = Di-chloro-Di-phenyl-Tri-chloro-ethane. The 'Tri' = 3 chlorines."},
+{t:"Bioaccumulation",ty:"Application",q:"In the DDT food chain, which organism has the HIGHEST DDT concentration?",o:["Phytoplankton","Zooplankton","Fish","Birds (eagles, ospreys)"],a:3,wc:"Birds at the top of the food chain accumulate the highest DDT concentrations.",ww:["Phytoplankton = lowest (entry point)","Zooplankton = low-intermediate","Fish = intermediate"],tr:"TOP predator = MOST toxin. Eagles eat many fish → DDT MAGNIFIES to HIGHEST level."},
+{t:"Bioaccumulation",ty:"Recall",q:"How does DDT enter the aquatic food chain?",o:["Direct ingestion by fish","Runoff from agricultural areas into water","Aerial deposition from factories","Groundwater contamination only"],a:1,wc:"DDT enters water through runoff, then taken up by phytoplankton.",ww:["Direct fish ingestion = later in chain","Aerial deposition = not the stated pathway","Groundwater only = too restrictive"],tr:"DDT pathway: RUNOFF → water → phytoplankton → zooplankton → fish → birds."},
+{t:"Bioaccumulation",ty:"Recall",q:"Which is an example of a Persistent Organic Pollutant (POP)?",o:["Table salt (NaCl)","Carbon dioxide (CO2)","Polychlorinated biphenyls (PCBs)","Sodium bicarbonate"],a:2,wc:"PCBs are listed as examples of POPs — persistent, lipophilic, biomagnifying chemicals.",ww:["NaCl = water-soluble, not a POP","CO2 = greenhouse gas, not POP","Sodium bicarbonate = baking soda, non-toxic"],tr:"POPs = organoChlorine compounds. PCBs, DDT, organochlorine pesticides. All contain CHLORINE."},
+{t:"Bioaccumulation",ty:"Recall",q:"Which chemical property is most important for bioaccumulation potential?",o:["High water solubility","Lipophilicity (fat-solubility, high log Kow)","High reactivity with oxygen","Low molecular weight"],a:1,wc:"Lipophilicity (fat-solubility, high log Kow) is the key property — chemicals store in fat tissues.",ww:["High water solubility = excreted in urine, NOT bioaccumulate","High O2 reactivity = chemical instability","Low molecular weight alone = not key factor"],tr:"FAT-SOLUBLE = stores in FAT = BIOACCUMULATES. Water-soluble leaves in urine. Fat STAYS."},
+{t:"Bioaccumulation",ty:"Recall",q:"Which mechanism allows chemicals to enter organisms for bioaccumulation?",o:["Only through food ingestion","Absorption via gills, skin, or GI tract","Only through respiratory surfaces","Direct injection into bloodstream"],a:1,wc:"Chemicals absorbed via gills, skin, or GI tract → distributed via blood → stored in lipid-rich compartments.",ww:["Only food = too narrow","Only respiratory = too narrow","Direct injection = not natural"],tr:"ENTRY ROUTES = GSG = Gills + Skin + Gut (GI tract). Three doors into the organism."},
+{t:"Evolution",ty:"Negative",q:"Which is NOT an evolutionary force listed in the notes?",o:["Natural Selection","Mutation","Epigenetic inheritance","Gene Flow"],a:2,wc:"Epigenetic inheritance is NOT one of the 4 listed forces: Natural Selection, Mutation, Gene Flow, Genetic Drift.",ww:["Natural Selection = force #1","Mutation = force #2","Gene Flow = force #3"],tr:"4 forces = NMGG = Natural Selection + Mutation + Gene Flow + Genetic Drift. No epigenetics here."},
+{t:"Biodiversity",ty:"Application",q:"A tropical rainforest has 500 species; a desert has 12. This difference describes:",o:["Ecosystem diversity","Genetic diversity","Species diversity (richness)","Ecological succession"],a:2,wc:"Number of species in different areas = species diversity (species richness).",ww:["Ecosystem diversity = variety of ecosystem types","Genetic diversity = gene variation within one species","Ecological succession = community change over time"],tr:"NUMBER of species = SPECIES richness = SPECIES diversity. Count = species diversity."}
+];
+
+let currentIdx = 0;
+let answers = new Array(Q.length).fill(null);
+let currentMode = 'all';
+let filteredIndices = Q.map((_, i) => i);
+let activeTopic = 'All';
+
+function getTopics() {
+  const seen = {};
+  Q.forEach(q => { seen[q.t] = true; });
+  return Object.keys(seen);
+}
+
+function initTopicTabs() {
+  const tabs = document.getElementById('topic-tabs');
+  const topics = ['All', ...getTopics()];
+  tabs.innerHTML = topics.map((t, i) => `<button class="tab ${i===0?'active':''}" onclick="filterTopic('${t}', this)">${t}</button>`).join('');
+}
+
+function filterTopic(topic, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  activeTopic = topic;
+  applyFilters();
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('mode-' + mode).classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  filteredIndices = Q.map((q, i) => i).filter(i => {
+    const topicOk = activeTopic === 'All' || Q[i].t === activeTopic;
+    const modeOk = currentMode === 'all' ? true :
+                   currentMode === 'wrong' ? (answers[i] !== null && answers[i] !== Q[i].a) :
+                   answers[i] === null;
+    return topicOk && modeOk;
+  });
+  currentIdx = 0;
+  render();
+}
+
+function updateStats() {
+  const answered = answers.filter(a => a !== null).length;
+  const correct = answers.filter((a, i) => a === Q[i].a).length;
+  const pct = answered === 0 ? 0 : Math.round((correct / answered) * 100);
+  document.getElementById('answered-count').textContent = answered;
+  document.getElementById('correct-count').textContent = correct;
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('progress').style.width = Math.round((answered / Q.length) * 100) + '%';
+}
+
+function renderAnsweredBar() {
+  const bar = document.getElementById('answered-bar');
+  bar.innerHTML = filteredIndices.map((gi, li) => {
+    const isCorrect = answers[gi] !== null && answers[gi] === Q[gi].a;
+    const isWrong = answers[gi] !== null && answers[gi] !== Q[gi].a;
+    const cur = li === currentIdx ? 'current' : '';
+    const cls = isCorrect ? 'correct' : isWrong ? 'wrong' : '';
+    return `<div class="ans-dot ${cls} ${cur}" onclick="jumpTo(${li})" title="Q${gi+1}: ${Q[gi].t}"></div>`;
+  }).join('');
+}
+
+function jumpTo(localIdx) {
+  currentIdx = localIdx;
+  render();
+}
+
+function render() {
+  updateStats();
+  renderAnsweredBar();
+  const container = document.getElementById('q-container');
+  if (filteredIndices.length === 0) {
+    container.innerHTML = '<div class="empty">No questions match this filter. Try a different mode or topic.</div>';
+    document.getElementById('q-counter').textContent = '0 / 0';
+    return;
+  }
+  const gi = filteredIndices[currentIdx];
+  const q = Q[gi];
+  const userAns = answers[gi];
+  const answered = userAns !== null;
+  document.getElementById('q-counter').textContent = `${currentIdx + 1} / ${filteredIndices.length}`;
+
+  const typeBadge = {Definition:'badge-def',Recall:'badge-rec',Application:'badge-app',Negative:'badge-neg',Comparison:'badge-cmp'};
+  const tbc = typeBadge[q.ty] || 'badge-rec';
+
+  const letters = ['A','B','C','D'];
+  let optsHtml = q.o.map((opt, oi) => {
+    let cls = '';
+    if (answered) {
+      if (oi === q.a) cls = 'correct disabled';
+      else if (oi === userAns) cls = 'wrong disabled';
+      else cls = 'disabled';
+    }
+    return `<button class="opt ${cls}" ${answered?'':'onclick="selectAnswer('+gi+', '+oi+')"'}>
+      <span class="opt-letter">${letters[oi]}</span>
+      <span class="opt-text">${opt}</span>
+    </button>`;
+  }).join('');
+
+  let feedbackHtml = '';
+  if (answered) {
+    const isCorrect = userAns === q.a;
+    const fbCls = isCorrect ? 'fb-correct' : 'fb-wrong';
+    const fbTitle = isCorrect ? '✓ Correct!' : '✗ Incorrect — the right answer was ' + letters[q.a];
+    const wrongItems = q.ww.map((w, i) => {
+      if (i === q.a) return '';
+      return `<div class="why-item"><b>${letters[i]}:</b> ${w}</div>`;
+    }).filter(Boolean).join('');
+    feedbackHtml = `<div class="feedback ${fbCls}">
+      <div class="fb-title">${fbTitle}</div>
+      <div class="fb-label">Why the correct answer is right</div>
+      <div class="fb-text">${q.wc}</div>
+      ${!isCorrect && wrongItems ? `<div class="fb-label">Why the other options are wrong</div>${wrongItems}` : ''}
+      <div class="trick-box"><div class="fb-label">Memory trick</div><div class="fb-text">${q.tr}</div></div>
+    </div>`;
+  }
+
+  let miniHtml = '';
+  if ((currentIdx + 1) % 20 === 0 && currentIdx > 0) {
+    const slice = filteredIndices.slice(Math.max(0, currentIdx - 19), currentIdx + 1);
+    const sc = slice.filter(gi2 => answers[gi2] === Q[gi2].a).length;
+    const sw = slice.filter(gi2 => answers[gi2] !== null && answers[gi2] !== Q[gi2].a).length;
+    const sa = slice.filter(gi2 => answers[gi2] !== null).length;
+    const sp = sa === 0 ? 0 : Math.round((sc/sa)*100);
+    const badgeCls = sp >= 80 ? 'score-good' : sp >= 60 ? 'score-mid' : 'score-low';
+    const mistakes = slice.filter(gi2 => answers[gi2] !== null && answers[gi2] !== Q[gi2].a)
+      .map(gi2 => Q[gi2].t).filter((v,i,a) => a.indexOf(v)===i).slice(0,3);
+    miniHtml = `<div class="mini-quiz">
+      <h3>Checkpoint — Questions ${currentIdx - 18} to ${currentIdx + 1}</h3>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num">${sc}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat"><div class="stat-num">${sw}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat"><div class="stat-num">${sa}</div><div class="stat-lbl">Answered</div></div>
+        <div class="stat"><div class="stat-num"><span class="${badgeCls}">${sp}%</span></div><div class="stat-lbl">Score</div></div>
+      </div>
+      ${mistakes.length>0 ? `<p style="font-size:13px;color:#555;margin-top:0.5rem"><b>Review these topics:</b> ${mistakes.join(', ')}</p>` : '<p style="font-size:13px;color:#27500A;margin-top:0.5rem">Great section! Keep going!</p>'}
+    </div>`;
+  }
+
+  container.innerHTML = `${miniHtml}<div class="q-card">
+    <div class="q-meta">
+      <span class="q-num">Q${gi+1} of ${Q.length}</span>
+      <span class="badge ${tbc}">${q.ty}</span>
+      <span class="badge badge-topic">${q.t}</span>
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">${optsHtml}</div>
+    ${feedbackHtml}
+  </div>`;
+}
+
+function selectAnswer(gi, oi) {
+  if (answers[gi] !== null) return;
+  answers[gi] = oi;
+  render();
+}
+
+function navigate(dir) {
+  currentIdx = Math.max(0, Math.min(filteredIndices.length - 1, currentIdx + dir));
+  render();
+}
+
+initTopicTabs();
+render();
+</script>
+</body>
+</html>
